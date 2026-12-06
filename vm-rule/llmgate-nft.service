@@ -1,0 +1,15 @@
+[Unit]
+Description=ht-llm-proxy: guard for the gvproxy host gateway
+Documentation=https://github.com/slugger1205/ht-llm-proxy/tree/main/vm-rule
+Wants=network-pre.target
+After=network-pre.target
+Before=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/llmgate/llmgate.nft
+ExecStop=/usr/sbin/nft delete table inet llmgate
+
+[Install]
+WantedBy=multi-user.target

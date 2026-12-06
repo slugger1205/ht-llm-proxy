@@ -44,8 +44,8 @@ No container has these addresses in its configuration (`podman inspect`, 2026-12
 ## Order
 | Step | What changes | How to undo |
 | --- | --- | --- |
-| 1. VM rule, log only (3 days, including one Ledger Axioma run) | Nothing is blocked | Delete the nftables table |
-| 2. VM rule, blocking | Containers only reach `11435` on the gateway | `podman machine ssh sudo nft delete table inet llmgate` |
+| 1. VM rule, log only (3 days, including one Ledger Axioma run), see [vm-rule](../vm-rule/README.md) | Nothing is blocked | `vm-rule/uninstall.sh` |
+| 2. VM rule, blocking | Containers only reach `11435` on the gateway | `vm-rule/install.sh` (back to log) or `vm-rule/uninstall.sh` |
 | 3. Proxy | LaunchDaemon on `11435`; `11434` stays as it is | Removal script |
 | 4. Tokens and profiles | One token per project | Delete the profile |
 | 5. Migrate clients | Scripts on macOS use `127.0.0.1:11435` | Restore the old address |
