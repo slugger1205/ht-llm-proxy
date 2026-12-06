@@ -1,32 +1,31 @@
 # ht-llm-proxy
 
-Portão único do Ollama no Mac mini da Harada Technologies. Todo projeto que usa o LLM local passa
-por aqui, com um token próprio, e ninguém fala com o Ollama direto.
+Single gateway to Ollama on the Harada Technologies Mac mini. Every project that uses the local LLM
+goes through it with its own token, and nothing talks to Ollama directly.
 
-**Estado:** só plano. Ainda não há código nem nada instalado no Mac mini.
+**Status:** plan only. No code yet and nothing installed on the Mac mini.
 
-## Por quê
-Em 06/12/2026, um teste de dentro de um contêiner do Podman mostrou que o endereço
-`192.168.127.254` (gateway do gvproxy) leva ao `127.0.0.1` do Mac. Assim, qualquer contêiner alcança:
-- o Ollama em `11434`, sem autenticação, inclusive as rotas que baixam e apagam modelos;
-- a API do vfkit em `61204`, que controla a VM do Podman;
-- outros serviços locais (Guacamole, métricas do cloudflared, Tailscale, SSH da VM).
+## Why
+On 2026-12-06, a test from inside a Podman container showed that `192.168.127.254` (the gvproxy
+gateway) leads to the Mac's `127.0.0.1`. So any container can reach:
+- Ollama on `11434`, with no authentication, including the routes that pull and delete models;
+- the vfkit API on `61204`, which controls the Podman VM;
+- other local services (Guacamole, cloudflared metrics, Tailscale, the VM's SSH).
 
-## O que este repositório vai ter
-| Parte | O que faz |
+## What this repository will contain
+| Part | What it does |
 | --- | --- |
-| `llm-gateway` | Proxy em `127.0.0.1:11435`: token por projeto, rotas e modelos permitidos, fila com prioridade, streaming, log sem conteúdo |
-| Regra da VM do Podman | nftables que bloqueia os contêineres no `192.168.127.254`, exceto a porta `11435`. Começa só registrando |
-| Regra pf do macOS | Só o proxy (`_llmgate`) e o `root` chegam à porta `11434` |
-| Scripts | Instalação e reversão de cada parte. Os que usam `sudo` são rodados pelo Michael |
+| `llm-gateway` | Proxy on `127.0.0.1:11435`: per-project token, allowed routes and models, priority queue, streaming, logs without content |
+| Podman VM rule | nftables rule that blocks containers from `192.168.127.254`, except port `11435`. Starts in log-only mode |
+| macOS pf rule | Only the proxy (`_llmgate`) and `root` can reach port `11434` |
+| Scripts | Install and undo scripts for each part. Michael runs the ones that need `sudo` |
 
-## Projetos atendidos
-| Projeto | Prioridade | Como chega |
+## Projects served
+| Project | Priority | How it connects |
 | --- | --- | --- |
-| wecook (chat) | 1 | Contêiner, `http://192.168.127.254:11435` |
-| Ledger Axioma (inclui o leitor de recibos) | 2 | Contêiner, `http://192.168.127.254:11435` |
-| Administração | sem fila | `sudo` no próprio Mac |
+| wecook (chat) | 1 | Container, `http://192.168.127.254:11435` |
+| Ledger Axioma (includes the receipt reader) | 2 | Container, `http://192.168.127.254:11435` |
+| Administration | no queue | `sudo` on the Mac itself |
 
-## Documentos
-- [Plano de implantação](docs/plano.md)
-- Plano detalhado (Claude Doc): https://claude.ai/artifact/EtRZrk7LU5XqA7uc9JxYKe
+## Documents
+- [Rollout plan](docs/plan.md)

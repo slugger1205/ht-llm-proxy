@@ -1,12 +1,12 @@
 # ht-llm-proxy
 
-Portão do Ollama no Mac mini (ver README.md e docs/plano.md).
+Gateway to Ollama on the Mac mini (see README.md and docs/plan.md).
 
-## Regras
-- Nunca faça commit direto na main. Trabalhe em um branch e abra um pull request.
-- Documentação, commits e PRs em português do Brasil. Código, nomes, comentários e logs em inglês.
-- Nada é instalado, alterado ou reiniciado no Mac mini sem o ok do Michael: Ollama, Podman,
-  cloudflared, Tailscale, Guacamole e os contêineres. Modelos novos também.
-- Nunca escutar em 0.0.0.0, nunca passar o LLM pelo túnel do Cloudflare. Outras máquinas só pelo Tailscale.
-- Toda mudança no Mac mini vem com um script de reversão. Os que usam sudo são rodados pelo Michael.
-- Poucas dependências, com versão fixada.
+## Rules
+- Never commit directly to main. Work on a branch and open a pull request.
+- Everything in this repository is in English: docs, code, commits and PRs.
+- Nothing is installed, changed or restarted on the Mac mini without Michael's ok: Ollama, Podman,
+  cloudflared, Tailscale, Guacamole and the containers. New models too.
+- Never listen on 0.0.0.0, never route the LLM through the Cloudflare tunnel. Other machines only over Tailscale.
+- Every change on the Mac mini ships with an undo script. Michael runs the ones that need sudo.
+- Few dependencies, with pinned versions.
