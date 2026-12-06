@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- ht-llm-proxy gateway. Installed by gateway/deploy/install.sh; removed by uninstall.sh. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.harada.llm-gateway</string>
+    <key>UserName</key>
+    <string>_llmgate</string>
+    <key>GroupName</key>
+    <string>_llmgate</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>@PREFIX@/venv/bin/python</string>
+        <string>-m</string>
+        <string>llm_gateway</string>
+        <string>--config</string>
+        <string>@PREFIX@/config.json</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>@PREFIX@/app</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONPATH</key>
+        <string>@PREFIX@/app</string>
+        <key>PYTHONDONTWRITEBYTECODE</key>
+        <string>1</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>@PREFIX@/logs/gateway.log</string>
+    <key>StandardErrorPath</key>
+    <string>@PREFIX@/logs/gateway.log</string>
+</dict>
+</plist>
