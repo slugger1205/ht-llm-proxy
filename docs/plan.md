@@ -49,8 +49,8 @@ No container has these addresses in its configuration (`podman inspect`, 2026-12
 | 3. Proxy, see [gateway](../gateway/README.md) | LaunchDaemon on `11435`; `11434` stays as it is | `sudo gateway/deploy/uninstall.sh` |
 | 4. Tokens and profiles | One token per project, printed by the first install | `sudo /usr/local/llm-gateway/bin/llm-gateway-token PROFILE` issues a new one |
 | 5. Migrate clients | Scripts on macOS use `127.0.0.1:11435` | Restore the old address |
-| 6. pf test | Anchor loaded for a few minutes | `sudo pfctl -a com.harada.llmgate -F all` |
-| 7. pf at boot | Only `_llmgate` and `root` on `11434` | Same command, and remove the LaunchDaemon |
+| 6. pf test, see [pf-rule](../pf-rule/README.md) | Rule loaded for a few seconds, then undone | Undoes itself |
+| 7. pf at boot | Only `_llmgate` and `root` on `11434` | `sudo pf-rule/uninstall.sh` |
 | 8. Verify | From a container, `11434` fails and `11435` answers with a token | Not applicable |
 
 ## Open

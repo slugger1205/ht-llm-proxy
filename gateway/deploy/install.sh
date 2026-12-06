@@ -74,7 +74,7 @@ cp -R "$SRC/llm_gateway" "$prefix/app.new/"
 cp "$SRC/requirements.txt" "$SRC/config.example.json" "$prefix/app.new/"
 rm -rf "$prefix/venv.new"
 "$python" -m venv "$prefix/venv.new"
-"$prefix/venv.new/bin/pip" install --quiet --disable-pip-version-check --no-deps --require-virtualenv \
+"$prefix/venv.new/bin/pip" install --quiet --no-cache-dir --disable-pip-version-check --no-deps --require-virtualenv \
     -r "$prefix/app.new/requirements.txt"
 rm -rf "$prefix/app" "$prefix/venv"
 mv "$prefix/app.new" "$prefix/app"
