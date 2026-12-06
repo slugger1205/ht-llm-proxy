@@ -43,7 +43,10 @@ Then, from a local terminal, the containers' view:
 ```sh
 podman exec wecook_web_1 python -c "import urllib.request as u; u.urlopen('http://192.168.127.254:11434/api/version', timeout=3)"
 ```
-must fail with "Connection refused", while the gateway test with the token (`/api/ps` on `11435`) still answers.
+must fail, while the gateway test with the token (`/api/ps` on `11435`) still answers. From a container the
+failure shows up as a timeout (`timed out`), not "Connection refused": gvproxy accepts the connection inside
+the VM and forwards it in user space, so the refusal on the Mac side is not passed back. Before the rule, the
+same command returned the Ollama version.
 
 ## Check and undo
 ```sh
