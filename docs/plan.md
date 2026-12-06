@@ -46,8 +46,8 @@ No container has these addresses in its configuration (`podman inspect`, 2026-12
 | --- | --- | --- |
 | 1. VM rule, log only (3 days, including one Ledger Axioma run), see [vm-rule](../vm-rule/README.md) | Nothing is blocked | `vm-rule/uninstall.sh` |
 | 2. VM rule, blocking | Containers only reach `11435` on the gateway | `vm-rule/install.sh` (back to log) or `vm-rule/uninstall.sh` |
-| 3. Proxy | LaunchDaemon on `11435`; `11434` stays as it is | Removal script |
-| 4. Tokens and profiles | One token per project | Delete the profile |
+| 3. Proxy, see [gateway](../gateway/README.md) | LaunchDaemon on `11435`; `11434` stays as it is | `sudo gateway/deploy/uninstall.sh` |
+| 4. Tokens and profiles | One token per project, printed by the first install | `sudo /usr/local/llm-gateway/bin/llm-gateway-token PROFILE` issues a new one |
 | 5. Migrate clients | Scripts on macOS use `127.0.0.1:11435` | Restore the old address |
 | 6. pf test | Anchor loaded for a few minutes | `sudo pfctl -a com.harada.llmgate -F all` |
 | 7. pf at boot | Only `_llmgate` and `root` on `11434` | Same command, and remove the LaunchDaemon |
@@ -55,4 +55,4 @@ No container has these addresses in its configuration (`podman inspect`, 2026-12
 
 ## Open
 - Ledger Axioma's models.
-- Proxy implementation: recommended as a small in-house Python service with one pinned dependency.
+- Since nothing uses the LLM yet (Michael, 2026-12-06), step 5 has no clients to migrate.

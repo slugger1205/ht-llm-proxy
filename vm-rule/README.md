@@ -53,8 +53,8 @@ Environment variables, for a machine that differs from the defaults:
 | `LLMGATE_PROXY_PORT` | `11435` |
 
 ## Limits
-- With rootless containers, the log shows the VM user (`UID=1000` for the machine user, `0` for
-  root), not which container. To find the container, repeat the action you suspect and watch
+- With rootless containers, the log shows the VM user (the machine user, `UID=501` on the Mac mini,
+  or `0` for root), not which container. To find the container, repeat the action you suspect and watch
   `status.sh --since "1 minute ago"`.
 - Logging is rate limited to 30 new connections per minute. The counters in `status.sh` are exact.
 - If the Podman machine is recreated (`podman machine rm` and `init`), the rule is gone: run

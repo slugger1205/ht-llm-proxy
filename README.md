@@ -3,7 +3,8 @@
 Single gateway to Ollama on the Harada Technologies Mac mini. Every project that uses the local LLM
 goes through it with its own token, and nothing talks to Ollama directly.
 
-**Status:** plan only. No code yet and nothing installed on the Mac mini.
+**Status:** the VM rule runs in log mode on the Mac mini since 2026-12-06. The gateway is in
+[gateway/](gateway/README.md), not installed yet.
 
 ## Why
 On 2026-12-06, a test from inside a Podman container showed that `192.168.127.254` (the gvproxy
@@ -29,3 +30,5 @@ gateway) leads to the Mac's `127.0.0.1`. So any container can reach:
 
 ## Documents
 - [Rollout plan](docs/plan.md)
+- [Gateway](gateway/README.md)
+- [VM rule](vm-rule/README.md)
